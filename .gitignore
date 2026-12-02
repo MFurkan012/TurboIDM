@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+release - Kopya/
+build/*.pem
+.tmp-downloads/
+bin/
+*.log
+*.rar
+*.exe
+*.dmg
+*.blockmap

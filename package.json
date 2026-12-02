@@ -1,0 +1,127 @@
+{
+  "name": "electron-idm",
+  "version": "1.0.0",
+  "author": "TurboIDM",
+  "description": "Desktop Internet Download Manager built with Electron, React, Vite, and Tailwind CSS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MFurkan012/TurboIDM.git"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "icons": "node scripts/generate-icons.cjs",
+    "pack:crx": "node scripts/pack-crx.cjs",
+    "build": "node scripts/generate-icons.cjs && node scripts/pack-crx.cjs && vite build",
+    "start": "electron .",
+    "demo:server": "node scripts/demo-server.cjs",
+    "test": "node --test tests/engine.test.cjs",
+    "dist": "npm run build && electron-builder --win -c scripts/electron-builder.cjs",
+    "dist:win": "npm run build && electron-builder --win -c scripts/electron-builder.cjs",
+    "dist:mac": "electron-builder --mac -c scripts/electron-builder.cjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "yt-dlp-wrap": "^2.3.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.mufusa.turboidm",
+    "productName": "TurboIDM",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "*.cjs",
+      "*.js",
+      "!tests/**/*",
+      "!chrome-extension/**/*"
+    ],
+    "asarUnpack": [
+      "**/ffmpeg-static/**",
+      "**/yt-dlp-exec/**",
+      "**/yt-dlp*",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "TurboIDM-Portable.exe",
+      "icon": "assets/icon.ico",
+      "unpackDirName": "TurboIDM-Portable"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.utilities",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "chrome-extension",
+        "to": "chrome-extension"
+      },
+      {
+        "from": "build/extension.crx",
+        "to": "extension.crx"
+      },
+      {
+        "from": "BENI-OKU.txt",
+        "to": "BENI-OKU.txt"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ]
+  }
+}

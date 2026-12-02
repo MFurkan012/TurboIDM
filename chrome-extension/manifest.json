@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "TurboIDM Tarayıcı Entegrasyonu",
+  "version": "1.1.0",
+  "description": "İndirmeleri ve sayfadaki video akışlarını (MP4 / HLS M3U8) otomatik yakalayarak TurboIDM masaüstü uygulamasına aktarır.",
+  "permissions": [
+    "downloads",
+    "cookies",
+    "storage",
+    "contextMenus",
+    "webRequest",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "TurboIDM Tarayıcı Entegrasyonu & Medya Yakalayıcı",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApDJzquBPIOx58Taf40NdOI5frtH7u5fhJsvS8OoKMBdWcwcw0kFy6yBPA8rCv1+svK93k3+Z3Evj/xSJLMdaMZb62dOdJzEPgbQxBzYe4fh0BXNhKIXbb3E5ggggREJP3at8Vyn2aC6MLNZxx1GQV2Nr91CJfjtILoFpye1FfQUNDUAvTROHsQTvMmBRqevSRk8XR5th5psKkgcQWldIcVgOsMZeQJI0k6Ke63evJ5iBkplt3dXjE94EGnGA/1ybz7cwmKZzErNqdy+z93F9I/qzuTxWz6XXymyihNlWQm0eQ8K73IBm91fuovXKHw+DYz1ax6DA0L89KJaaKWnWowIDAQAB"
+}

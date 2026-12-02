@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TurboIDM</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 380px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #090d16;
+        color: #f1f5f9;
+        padding: 14px;
+        user-select: none;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 11px;
+        border-bottom: 1px solid #1e293b;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #3b82f6, #4f46e5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 13px;
+        color: #fff;
+      }
+      .brand-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .brand-sub {
+        font-size: 11px;
+        color: #94a3b8;
+      }
+      .card {
+        margin-top: 11px;
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 11px;
+        padding: 11px 12px;
+      }
+      .status-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .status-label {
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .status-badge.online {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .status-badge.offline {
+        background: rgba(244, 63, 94, 0.15);
+        color: #fb7185;
+        border: 1px solid rgba(244, 63, 94, 0.35);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .port-info {
+        margin-top: 7px;
+        font-size: 11px;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn-small {
+        background: #1e293b;
+        color: #cbd5e1;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-small:hover {
+        background: #334155;
+        color: #fff;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .toggle-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .toggle-desc {
+        font-size: 10.5px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background-color: #334155;
+        transition: 0.2s;
+        border-radius: 999px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.2s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: #2563eb;
+      }
+      input:checked + .slider:before {
+        transform: translateX(18px);
+      }
+
+      /* Yakalanan Medyalar Bölümü */
+      .media-section {
+        margin-top: 12px;
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 11px;
+        overflow: hidden;
+      }
+      .media-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-bottom: 1px solid #1e293b;
+        background: rgba(15, 23, 42, 0.9);
+      }
+      .media-header-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .count-pill {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 999px;
+      }
+      .clear-btn {
+        background: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 10.5px;
+        cursor: pointer;
+      }
+      .clear-btn:hover {
+        background: rgba(244, 63, 94, 0.15);
+        color: #fda4af;
+        border-color: rgba(244, 63, 94, 0.35);
+      }
+      .media-list {
+        max-height: 220px;
+        overflow-y: auto;
+        padding: 6px;
+      }
+      .media-list::-webkit-scrollbar {
+        width: 5px;
+      }
+      .media-list::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 999px;
+      }
+      .media-empty {
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.45;
+      }
+      .media-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 8px;
+        background: #090d16;
+        border: 1px solid #1e293b;
+        margin-bottom: 6px;
+      }
+      .media-item:last-child {
+        margin-bottom: 0;
+      }
+      .media-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .media-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .type-badge {
+        font-size: 9.5px;
+        font-weight: 700;
+        padding: 1.5px 6px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        letter-spacing: 0.02em;
+      }
+      .type-badge.mp4 {
+        background: rgba(59, 130, 246, 0.18);
+        color: #60a5fa;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+      }
+      .type-badge.hls {
+        background: rgba(168, 85, 247, 0.18);
+        color: #c084fc;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+      }
+      .media-name {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #e2e8f0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .media-meta {
+        margin-top: 3px;
+        font-size: 10px;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .media-size {
+        color: #94a3b8;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .send-btn {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s;
+      }
+      .send-btn:hover:not(:disabled) {
+        background: #3b82f6;
+      }
+      .send-btn:disabled {
+        cursor: default;
+      }
+      .send-btn.sent {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.4);
+      }
+      .send-btn.error {
+        background: rgba(244, 63, 94, 0.2);
+        color: #fda4af;
+        border: 1px solid rgba(244, 63, 94, 0.4);
+      }
+      /* Sıralı Bölüm Yakalayıcı Bölümü */
+      .seq-section {
+        margin-top: 12px;
+        background: linear-gradient(145deg, #0f172a, #111827);
+        border: 1px solid rgba(139, 92, 246, 0.38);
+        border-radius: 11px;
+        padding: 11px 12px;
+      }
+      .seq-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .seq-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #e9d5ff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .seq-pill {
+        font-size: 9.5px;
+        font-weight: 700;
+        padding: 1.5px 6px;
+        border-radius: 999px;
+        background: rgba(168, 85, 247, 0.2);
+        color: #d8b4fe;
+        border: 1px solid rgba(168, 85, 247, 0.4);
+      }
+      .seq-field {
+        margin-bottom: 7px;
+      }
+      .seq-label {
+        display: block;
+        font-size: 10px;
+        color: #94a3b8;
+        margin-bottom: 3px;
+      }
+      .seq-input {
+        width: 100%;
+        background: #090d16;
+        border: 1px solid #1e293b;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-size: 11px;
+        color: #f1f5f9;
+        outline: none;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .seq-input:focus {
+        border-color: #8b5cf6;
+      }
+      .seq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 7px;
+        margin-bottom: 8px;
+      }
+      .seq-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .seq-start-btn {
+        flex: 1;
+        background: linear-gradient(135deg, #7c3aed, #4f46e5);
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .seq-start-btn:hover:not(:disabled) {
+        opacity: 0.92;
+      }
+      .seq-start-btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .seq-stop-btn {
+        background: rgba(244, 63, 94, 0.2);
+        color: #fda4af;
+        border: 1px solid rgba(244, 63, 94, 0.45);
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .seq-progress-box {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #1e293b;
+        display: none;
+      }
+      .seq-progress-box.visible {
+        display: block;
+      }
+      .seq-progress-bar-bg {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #090d16;
+        border: 1px solid #1e293b;
+        overflow: hidden;
+        margin-bottom: 5px;
+      }
+      .seq-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+        transition: width 0.2s ease;
+      }
+      .seq-status-text {
+        font-size: 10.5px;
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .footer-note {
+        margin-top: 10px;
+        font-size: 10px;
+        line-height: 1.4;
+        color: #64748b;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">IDM</div>
+        <div>
+          <div class="brand-title">TurboIDM Köprüsü</div>
+          <div class="brand-sub">Dosya & Video Akış Yakalayıcı</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status-row">
+        <span class="status-label">Masaüstü Uygulaması</span>
+        <span id="statusBadge" class="status-badge offline">
+          <span class="dot"></span>
+          <span id="statusText">Kontrol ediliyor...</span>
+        </span>
+      </div>
+      <div class="port-info">
+        <span id="portInfoText">127.0.0.1:17890</span>
+        <button id="refreshBtn" type="button" class="btn-small">Yenile</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Otomatik Yakalamayı Aç/Kapat</div>
+          <div class="toggle-desc">ZIP, RAR, MP4, ISO, EXE, PDF vb. indirmeleri yakalar</div>
+        </div>
+        <label class="switch">
+          <input id="autoCaptureToggle" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="seq-section">
+      <div class="seq-header">
+        <div class="seq-title">
+          <span>Sıralı Bölüm Yakala</span>
+          <span id="seqDetectedPill" class="seq-pill">Otomatik</span>
+        </div>
+      </div>
+
+      <div class="seq-field">
+        <label class="seq-label" for="seqTemplateInput">Bölüm URL Şablonu (* = Bölüm No)</label>
+        <input
+          id="seqTemplateInput"
+          type="text"
+          class="seq-input"
+          placeholder="https://ornek-dizi.com/bolum-*"
+        />
+      </div>
+
+      <div class="seq-grid">
+        <div>
+          <label class="seq-label" for="seqStartInput">Başlangıç</label>
+          <input id="seqStartInput" type="number" min="0" value="1" class="seq-input" />
+        </div>
+        <div>
+          <label class="seq-label" for="seqEndInput">Bitiş</label>
+          <input id="seqEndInput" type="number" min="0" value="5" class="seq-input" />
+        </div>
+        <div>
+          <label class="seq-label" for="seqWaitInput">Bekleme (sn)</label>
+          <input id="seqWaitInput" type="number" min="2" max="60" value="5" class="seq-input" />
+        </div>
+      </div>
+
+      <div class="seq-actions">
+        <button id="seqStartBtn" type="button" class="seq-start-btn">
+          Sıralı Yakalamayı Başlat
+        </button>
+        <button id="seqStopBtn" type="button" class="seq-stop-btn" style="display: none">
+          Durdur
+        </button>
+      </div>
+
+      <div id="seqProgressBox" class="seq-progress-box">
+        <div class="seq-progress-bar-bg">
+          <div id="seqProgressBarFill" class="seq-progress-bar-fill"></div>
+        </div>
+        <div class="seq-status-text">
+          <span id="seqStatusMsg">Hazır</span>
+          <strong id="seqCounterText">0/0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-section">
+      <div class="media-header">
+        <div class="media-header-title">
+          <span>Bu Sayfada Yakalanan Medyalar</span>
+          <span id="mediaCountPill" class="count-pill">0</span>
+        </div>
+        <button id="clearMediaBtn" type="button" class="clear-btn">Listeyi Temizle</button>
+      </div>
+      <div id="mediaListContainer" class="media-list">
+        <div class="media-empty">
+          Bu sekmede henüz video akışı yakalanmadı.<br />Sayfadaki videoyu oynattığınızda akışlar burada listelenir.
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      Bağlantı veya videolara sağ tıklayıp <strong>"TurboIDM ile İndir"</strong> seçeneğini de kullanabilirsiniz.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+================================================================================
+         TURBOIDM — KULLANICI KURULUM, ÇÖZÜM VE GELİŞTİRİCİ REHBERİ
+================================================================================
+
+TurboIDM; çok parçalı (1-32 kanal) HTTP/HTTPS dosya indirme motoru ile yt-dlp +
+FFmpeg tabanlı yüksek çözünürlüklü video/akış (YouTube, HLS .m3u8, DASH .mpd)
+indirme motorunu birleştiren masaüstü indirme yöneticisidir.
+
+
+--------------------------------------------------------------------------------
+1) WINDOWS KURULUM VE İLK BAŞLANGIÇ ADIMLARI
+--------------------------------------------------------------------------------
+
+A) Masaüstü Uygulamasının Kurulumu:
+   1. "TurboIDM Setup 1.0.0.exe" kurulum dosyasını çalıştırın ve kurulum
+      adımlarını tamamlayın.
+   2. TurboIDM açıldığında sağ alt Sistem Tepsisi (System Tray) üzerinde mavi
+      indirme oku simgesiyle çalışmaya başlar.
+   3. Windows açılışında otomatik başlaması için üst çubuktaki
+      "Başlangıçta Çalıştır" butonunu aktif edebilirsiniz (uygulama "--hidden"
+      parametresiyle pencere açmadan doğrudan sistem tepsisinde başlar).
+
+B) Chrome ve Microsoft Edge Uzantısının Etkinleştirilmesi:
+   Kurulum sihirbazı yönetici izni varsa uzantı kimliğini
+   (plcgppilhhehkdhoblacedmgjgpmcnmo) ExtensionInstallAllowlist politikasına
+   ekler ve ilk açılışta kurulum rehberini otomatik gösterir:
+
+   1. TurboIDM ilk açıldığında veya üst çubuktaki "Chrome Eklentisi" butonuna
+      tıkladığınızda dolu "resources\chrome-extension" klasör yolu otomatik
+      olarak panoya kopyalanır.
+   2. Açılan pencerede "chrome://extensions sayfasını aç" butonuna basın
+      (veya tarayıcı adres çubuğuna chrome://extensions / edge://extensions
+      yazıp Enter'a basın).
+   3. Sağ üst köşedeki "Geliştirici modu" (Developer mode) anahtarını AÇIN.
+   4. Sol üstteki "Paketlenmemiş öğe yükle" (Load unpacked) butonuna basıp
+      Ctrl+V ile panodaki "resources\chrome-extension" klasör yolunu seçin.
+
+   * Kilitli Uzantı Uyarısı Alanlar İçin:
+     Tarayıcınızda "Bu uzantı bilinen bir kaynaktan değil ve bilginiz olmadan
+     eklenmiş olabilir" uyarısıyla kilitli görünen eski bir kayıt varsa önce
+     karttaki "Kaldır" (Remove) butonuna basın, ardından "Paketlenmemiş öğe
+     yükle" ile kopyalanan "resources\chrome-extension" klasörünü seçin.
+
+
+--------------------------------------------------------------------------------
+2) macOS (MACBOOK) KURULUM VE KULLANIM REHBERİ
+--------------------------------------------------------------------------------
+
+A) DMG Kurulumu:
+   1. "TurboIDM-1.0.0-universal.dmg" dosyasını çift tıklayarak açın.
+   2. TurboIDM simgesini "Applications" (Uygulamalar) klasörüne sürükleyin.
+
+B) Apple Gatekeeper ("Kimliği Belirsiz Geliştirici") İzni Verme:
+   1. İlk açılışta Apple Gatekeeper uyarısı çıkarsa uyarıyı kapatın.
+   2. "Sistem Ayarları -> Gizlilik ve Güvenlik" (System Settings -> Privacy &
+      Security) bölümüne gidin.
+   3. Alt kısımdaki Güvenlik alanında yer alan "TurboIDM engellendi" mesajının
+      yanındaki "Yine de Aç" (Open Anyway) butonuna tıklayıp onay verin.
+
+C) macOS Üzerinde Chrome Uzantısını Yükleme:
+   1. TurboIDM içindeki "Chrome Eklentisi" butonuna, ardından "Eklenti Klasörünü
+      Aç" butonuna tıklayın (Finder'da chrome-extension klasörü açılır).
+   2. Chrome'da "chrome://extensions" sayfasını açıp sağ üstten "Geliştirici
+      modu" anahtarını açın.
+   3. Finder'da açılan "chrome-extension" klasörünü doğrudan chrome://extensions
+      sayfasının üzerine sürükleyerek yükleyin.
+
+
+--------------------------------------------------------------------------------
+3) SIK KARŞILAŞILAN SORUNLAR VE ÇÖZÜM REHBERİ
+--------------------------------------------------------------------------------
+
+* Chrome / Edge'de Video İndirme İkonu Görünmüyorsa:
+  - Uzantının chrome://extensions sayfasında açık olduğundan emin olup sayfayı
+    yenileyin (F5).
+  - Video üzerindeki yuvarlak mavi ikon pasif durumda "Hayalet Mod" (%35 saydam)
+    olarak görünür; fareyi üzerine getirdiğinizde tam kapsüle genişler. Tam
+    ekran (Fullscreen) modunda ikon tamamen gizlenir, tam ekrandan çıkınca döner.
+  - TurboIDM masaüstü uygulamasının arka planda / sistem tepsisinde açık
+    olduğunu kontrol edin. Uygulama eklentiyle 127.0.0.1:17890 (yedek: 17891-
+    17899) yerel köprü portu üzerinden haberleşir; güvenlik duvarınızın yerel
+    (127.0.0.1) port erişimini engellemediğinden emin olun.
+
+* Windows SmartScreen ("Windows Bilgisayarınızı Korudu") Uyarısı Çıkarsa:
+  - Penceredeki "Ek bilgi" (More info) yazısına tıklayın ve açılan "Yine de
+    çalıştır" (Run anyway) butonuna basın.
+
+* İndirme 16/32 Kanalda Takılırsa veya Sunucu 403/429 Hız Sınırı Verirse:
+  - Bazı sunucular 32 paralel bağlantıda 403 Forbidden veya 429 Too Many
+    Requests hız sınırı uygulayabilir (akış motoru bu durumda otomatik 16 kanala
+    düşer). Yine de takılma olursa üst çubuktan kanal sayısını 8 veya 16 kanala
+    düşürün; oturumu/bağlantısı sona eren indirmelerde kart üzerindeki "Adresi
+    Yenile" butonunu kullanın.
+
+* YouTube veya Akış Videoları İnmezse:
+  - Sol alt panelde "Akış Motoru: yt-dlp + FFmpeg" durumunun hazır olduğunu
+    kontrol edin.
+  - Antivirüs yazılımınız "%APPDATA%\electron-idm\bin" (macOS: "~/Library/
+    Application Support/electron-idm/bin") altındaki yt-dlp veya ffmpeg ikili
+    dosyalarını engelliyorsa bu klasörü antivirüs istisnalarına ekleyin.
+
+* "Dosya Zaten Mevcut / Mükerrer Dosya" Uyarısı ve Klasör Değiştirme:
+  - Aynı URL veya dosya hedef klasörde mevcutsa açılan onay penceresinden
+    "Mevcut Dosyayı Aç", "Üzerine Yaz" veya "Yeniden Adlandırarak İndir"
+    seçeneklerinden birini kullanabilirsiniz.
+  - Varsayılan kategori klasörleri "Downloads\<Kategori>-TIDM" altındadır. Sol
+    menüdeki "Kategoriler -> Özelleştir" veya üst bardaki "Klasör" butonundan
+    varsayılan kayıt yollarını değiştirebilirsiniz.
+
+
+--------------------------------------------------------------------------------
+4) KLASÖR YAPISI VE MİMARİ ÖZETİ (GELİŞTİRİCİ NOTLARI)
+--------------------------------------------------------------------------------
+
+- electron/main.js             : Ana süreç, pencere/tepsi yönetimi, bağımsız
+                                 İndirme Dosya Bilgisi ve İndirme Tamamlandı
+                                 pencereleri, Chrome/Edge kayıt defteri kaydı.
+- electron/preload.js          : Güvenli IPC köprüsü (window.idmApi).
+- electron/engine/downloadEngine.cjs : 1-32 parçalı HTTP Range motoru, kuyruk,
+                                 hız sınırı, zamanlayıcı, toplu indirme ve
+                                 akıllı mükerrer dosya koruması.
+- electron/engine/streamEngine.cjs   : yt-dlp + FFmpeg HLS/DASH/YouTube akış
+                                 motoru, çerez/başlık aktarımı, macOS & Windows
+                                 ikili çözücüsü.
+- electron/engine/store.cjs    : downloads-db.json atomik veritabanı, kategori
+                                 yolları ve eksik dosya temizleyicisi.
+- electron/trayIcon.cjs        : Çok katmanlı assets/icon.ico ve icon.icns
+                                 simge üreticisi.
+- chrome-extension/            : Chromium Manifest V3 tarayıcı uzantısı ve
+                                 paketli extension.crx kaynağı.
+- assets/icon.ico & icon.icns  : Windows ve macOS özel uygulama simgeleri.
+
+
+--------------------------------------------------------------------------------
+5) DERLEME VE PAKETLEME KOMUTLARI
+--------------------------------------------------------------------------------
+
+ÖNEMLİ UYARI: Derleme (npm run dist) öncesinde çalışan veya sistem tepsisinde
+açık duran "TurboIDM.exe" işlemini mutlaka tamamen kapatın (Tepsi menüsünden
+"Tamamen Çıkış Yap" seçin veya "taskkill /F /IM TurboIDM.exe" çalıştırın).
+
+  npm test         -> Birim ve entegrasyon testlerini çalıştırır
+  npm run build    -> Simgeleri, extension.crx paketini ve Vite arayüzünü derler
+  npm run dist     -> Windows kurulum paketini (TurboIDM Setup 1.0.0.exe) üretir
+  npm run dist:mac -> macOS kurulum paketini (TurboIDM-1.0.0-universal.dmg) üretir
+
+================================================================================

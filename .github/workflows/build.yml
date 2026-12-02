@@ -1,0 +1,98 @@
+name: Build TurboIDM Cross-Platform Installers
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows Setup (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build icons, CRX extension, and Vite bundle
+        run: npm run build
+
+      - name: Package Windows NSIS & Portable (.exe)
+        run: npx electron-builder --win --publish never -c scripts/electron-builder.cjs
+
+      - name: Upload Windows Installer Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurboIDM-Windows-Setup
+          path: |
+            release/*.exe
+            BENI-OKU.txt
+          if-no-files-found: error
+
+  build-macos:
+    name: macOS Universal (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build icons, CRX extension, and Vite bundle
+        run: npm run build
+
+      - name: Package macOS Universal DMG & ZIP
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --universal --publish never -c scripts/electron-builder.cjs
+
+      - name: Upload macOS Universal DMG Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurboIDM-macOS-Universal-DMG
+          path: |
+            release/*.dmg
+            release/*.zip
+            BENI-OKU.txt
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release with .exe and .dmg
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/TurboIDM-Windows-Setup/*.exe
+            artifacts/TurboIDM-macOS-Universal-DMG/*.dmg
+            artifacts/TurboIDM-macOS-Universal-DMG/*.zip
+            artifacts/TurboIDM-Windows-Setup/BENI-OKU.txt
